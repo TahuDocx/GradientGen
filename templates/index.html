@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient Customizer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Gradient Customizer</h1>
+    </header>
+
+    <div class="layout">
+      <div class="preview-pane">
+        <div class="canvas-wrap">
+          <canvas id="preview" width="600" height="600"></canvas>
+          <div id="handles"></div>
+        </div>
+        <p class="preview-hint">Drag a point to move it · scroll on a point to resize its blob</p>
+      </div>
+
+      <div class="controls-pane">
+        <section class="control-group">
+          <h2>Color Points</h2>
+          <div class="points-row">
+            <span class="points-label">Points</span>
+            <button class="btn btn-step" id="points-minus">−</button>
+            <span id="point-count" class="points-count">5</span>
+            <button class="btn btn-step" id="points-plus">+</button>
+          </div>
+          <div class="color-pickers" id="color-pickers"></div>
+          <div class="btn-group">
+            <button class="btn" id="randomize-colors">🎲 Randomize Colors</button>
+            <button class="btn" id="randomize-positions">🎲 Randomize Positions</button>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="show-handles" checked>
+            Show point handles
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>Noise</h2>
+          <div class="noise-row">
+            <span class="field-label">Intensity</span>
+            <input type="range" id="noise" min="0" max="50" value="18">
+            <span id="noise-val">18</span>
+          </div>
+          <div class="noise-grid">
+            <label>Grain
+              <span class="noise-inline">
+                <input type="range" id="noise-size" min="1" max="8" value="1">
+                <span id="noise-size-val">1px</span>
+              </span>
+            </label>
+            <label>Pattern
+              <select id="noise-dist">
+                <option value="gaussian" selected>Gaussian</option>
+                <option value="uniform">Uniform</option>
+                <option value="saltpepper">Salt &amp; pepper</option>
+              </select>
+            </label>
+            <label>Blend
+              <select id="noise-blend">
+                <option value="add" selected>Additive</option>
+                <option value="overlay">Overlay</option>
+                <option value="multiply">Multiply</option>
+              </select>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="noise-mono">
+              Monochrome grain
+            </label>
+          </div>
+          <div class="seed-row">
+            <label for="seed">Seed</label>
+            <input type="number" id="seed" min="0" max="999999">
+            <button class="btn btn-step" id="reroll-seed" title="New random seed">🎲</button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Export</h2>
+          <div class="size-row">
+            <select id="preset-size">
+              <optgroup label="Square">
+                <option value="1080x1080">1080 × 1080</option>
+                <option value="2400x2400" selected>2400 × 2400</option>
+                <option value="4096x4096">4096 × 4096</option>
+              </optgroup>
+              <optgroup label="Social">
+                <option value="1920x1080">1920 × 1080 (16:9)</option>
+                <option value="1080x1920">1080 × 1920 (story)</option>
+                <option value="1200x630">1200 × 630 (OG image)</option>
+              </optgroup>
+              <optgroup label="Classic ratios">
+                <option value="1600x1200">1600 × 1200 (4:3)</option>
+                <option value="1200x1600">1200 × 1600 (3:4)</option>
+                <option value="2160x1440">2160 × 1440 (3:2)</option>
+              </optgroup>
+              <optgroup label="Print · 300 DPI">
+                <option value="2480x3508">A4 poster (2480 × 3508)</option>
+                <option value="3508x4961">A3 poster (3508 × 4961)</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option value="custom">Custom</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="size-inputs" id="custom-inputs" style="display:none">
+            <label>W <input type="number" id="export-width" value="2400" min="100" max="8000"></label>
+            <label>H <input type="number" id="export-height" value="2400" min="100" max="8000"></label>
+          </div>
+          <div class="scale-row">
+            <label for="export-scale">Scale</label>
+            <select id="export-scale">
+              <option value="1" selected>×1</option>
+              <option value="2">×2</option>
+              <option value="3">×3</option>
+              <option value="4">×4</option>
+            </select>
+            <span id="export-size-info" class="export-size-info"></span>
+          </div>
+          <button class="btn btn-primary" id="export-btn">⬇ Export PNG</button>
+          <button class="btn" id="share-btn">🔗 Copy share link</button>
+          <p class="export-note" id="export-status"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
